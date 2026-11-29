@@ -1,0 +1,22 @@
+#source로 불러와 쓰는 파일이라 exit와 set -e를 넣지 않는다
+
+#로그함수 : 모든 주요단계를 기록을 터미널뿐 아니라 파일에도 남김
+log() {
+    local line="[$(date "+%Y-%m-%d %H:%M:%S")] [$1] $2"
+    if [ -z "$LOG_FILE" ]; then
+        echo "[ERROR] LOG_FILE이 비어 있음: 스크립트 시작 부분에서 LOG_FILE을 먼저 정하세요"
+        echo "$line"
+        return 1
+    fi
+    echo "$line" | tee -a "$LOG_FILE"
+}
+
+#시간 측정 : 걸린 시간(초)를 기록 : 종료시각-시작시각
+
+#지표 기록: 날짜와 시간에 따른 지표 정보를 logs/metrics.csv에 한 줄씩 추가, 파일이 없을때만 헤더를 작성, 이미 있으면 내용만 추가
+#metrics.csv 칸 설계
+#run_at,task,method,target_db,duration_sec,size_bytes,status,output
+
+#원본 DB 보호 검사 : 지우거나 바꾸는 작업 직전에, 대상이 원본이면 진행을 멈추게
+
+#안전한 삭제 함수 : backups/ 안이 아니면 무조건 거부(지워도 되는 곳만 허용)
