@@ -12,6 +12,15 @@ log() {
 }
 
 #시간 측정 : 걸린 시간(초)를 기록 : 종료시각-시작시각
+elapsed_sec() {
+    local start=$1
+    local end=$(date +%s)
+    if ! [[ $start =~ ^[0-9]+$ ]]; then
+        echo "[ERROR] 시작 시각이 숫자가 아님: [$start]"
+        return 1
+    fi
+    echo $(( end - start ))
+}
 
 #지표 기록: 날짜와 시간에 따른 지표 정보를 logs/metrics.csv에 한 줄씩 추가, 파일이 없을때만 헤더를 작성, 이미 있으면 내용만 추가
 #metrics.csv 칸 설계
