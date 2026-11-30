@@ -9,6 +9,7 @@ export PROJECT_DIR="C:/Users/SAMSUNG/Desktop/project/project_2"
 
 export BACKUP_DIR="$PROJECT_DIR/backups"
 export LOG_DIR="$PROJECT_DIR/logs"
+export METRICS_FILE="$LOG_DIR/metrics.csv"
 export REPORT_DIR="$PROJECT_DIR/reports"
 export SQL_DIR="$PROJECT_DIR/sql"
 

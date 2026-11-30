@@ -23,9 +23,23 @@ elapsed_sec() {
 }
 
 #지표 기록: 날짜와 시간에 따른 지표 정보를 logs/metrics.csv에 한 줄씩 추가, 파일이 없을때만 헤더를 작성, 이미 있으면 내용만 추가
-#metrics.csv 칸 설계
-#run_at,task,method,target_db,duration_sec,size_bytes,status,output
+record_metric() {
+    if [[ "$#" -ne 7 ]]; then
+        echo "[ERROR] 인자 개수가 7개가 아닙니다: [$#개] 빈 값은 \"\"으로 표기, 인자 재확인하세요"
+        return 1
+    fi
+    if [ -z "$METRICS_FILE" ]; then
+        echo "[ERROR] METRICS_FILE이 비어 있음: 스크립트 시작 부분에서 METRICS_FILE을 먼저 정하세요"
+        return 1
+    fi
+    local run_at="$(date "+%Y-%m-%d %H:%M:%S")"
+    #파일이 없거나 크기가 0이면 헤더를 작성, 이미 있으면 내용만 추가
+    if [ ! -s "$METRICS_FILE" ]; then
+        echo "run_at,task,method,target_db,duration_sec,size_bytes,status,output" >> "$METRICS_FILE"
+    fi
+    echo "$run_at,$1,$2,$3,$4,$5,$6,$7" >> "$METRICS_FILE"
+}
 
-#원본 DB 보호 검사 : 지우거나 바꾸는 작업 직전에, 대상이 원본이면 진행을 멈추게
+#원본 DB 보호 검사 : 지우거나 바꾸는 작업 직전에, 대상이 원본이면 진행을 멈추게하는 문지기
 
 #안전한 삭제 함수 : backups/ 안이 아니면 무조건 거부(지워도 되는 곳만 허용)
