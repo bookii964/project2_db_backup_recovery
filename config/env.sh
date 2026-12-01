@@ -7,6 +7,9 @@ export PGUSER=postgres
 export PGDATABASE=portfolio_db
 export PROJECT_DIR="C:/Users/SAMSUNG/Desktop/project/project_2"
 
+#보호대상 변수, 어떤 스크립트도 이 값을 바꾸지 않으며, PGDATABASE와 뜻이 다르다.
+export PROTECTED_DB=portfolio_db
+
 export BACKUP_DIR="$PROJECT_DIR/backups"
 export LOG_DIR="$PROJECT_DIR/logs"
 export METRICS_FILE="$LOG_DIR/metrics.csv"

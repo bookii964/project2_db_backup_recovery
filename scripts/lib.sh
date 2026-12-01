@@ -41,5 +41,22 @@ record_metric() {
 }
 
 #원본 DB 보호 검사 : 지우거나 바꾸는 작업 직전에, 대상이 원본이면 진행을 멈추게하는 문지기
+check_not_protected() {
+    local target=$1
+    if [ -z "$PROTECTED_DB" ]; then
+        echo "[ERROR] 보호대상 변수가 비어 있음: 스크립트 시작 부분에서 PROTECTED_DB를 먼저 정하세요"
+        return 1
+    fi
+    if [ -z "$target" ]; then
+        echo "[ERROR] 대상 DB가 비어 있음: check_not_protected 호출 시 인자를 확인하세요"
+        return 1
+    fi
+    if [ "$target" = "$PROTECTED_DB" ]; then
+        echo "[ERROR] 원본 DB는 작업 대상으로 쓸 수 없음: [$target]"
+        return 1
+    fi
+    return 0
+}
+
 
 #안전한 삭제 함수 : backups/ 안이 아니면 무조건 거부(지워도 되는 곳만 허용)
