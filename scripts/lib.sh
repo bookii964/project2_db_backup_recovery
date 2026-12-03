@@ -1,7 +1,8 @@
+# shellcheck shell=bash
 #source로 불러와 쓰는 파일이라 exit와 set -e를 넣지 않는다
 #로그함수 : 모든 주요단계를 기록을 터미널뿐 아니라 파일에도 남김
 log() {
-    local line="[$(date "+%Y-%m-%d %H:%M:%S")] [$1] $2"
+    local line; line="[$(date "+%Y-%m-%d %H:%M:%S")] [$1] $2"
     if [ -z "$LOG_FILE" ]; then
         echo "[ERROR] LOG_FILE이 비어 있음: 스크립트 시작 부분에서 LOG_FILE을 먼저 정하세요"
         echo "$line"
@@ -13,7 +14,7 @@ log() {
 #시간 측정 : 걸린 시간(초)를 기록 : 종료시각-시작시각
 elapsed_sec() {
     local start=$1
-    local end=$(date +%s)
+    local end; end=$(date +%s)
     if ! [[ $start =~ ^[0-9]+$ ]]; then
         echo "[ERROR] 시작 시각이 숫자가 아님: [$start]"
         return 1
@@ -31,7 +32,7 @@ record_metric() {
         echo "[ERROR] METRICS_FILE이 비어 있음: 스크립트 시작 부분에서 METRICS_FILE을 먼저 정하세요"
         return 1
     fi
-    local run_at="$(date "+%Y-%m-%d %H:%M:%S")"
+    local run_at; run_at="$(date "+%Y-%m-%d %H:%M:%S")"
     #파일이 없거나 크기가 0이면 헤더를 작성, 이미 있으면 내용만 추가
     if [ ! -s "$METRICS_FILE" ]; then
         echo "run_at,task,method,target_db,duration_sec,size_bytes,status,output" >> "$METRICS_FILE"
